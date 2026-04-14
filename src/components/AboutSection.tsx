@@ -15,13 +15,13 @@ const AboutSection = () => (
           <Heart className="text-primary" size={24} />
         </div>
         <h2 className="font-heading text-3xl sm:text-4xl text-foreground mb-6">
-          We Treat Your Cats Like Family
+          We Treat Your Pets Like Family
         </h2>
         <p className="text-muted-foreground text-lg leading-relaxed">
-          Percy Boarding was born from a deep love for cats. We understand the anxiety of 
+          Percy Boarding was born from a deep love for pets. We understand the anxiety of 
           leaving your furry companion behind — that's why we created a home away from home. 
-          Every cat gets their own private space, fresh meals, clean litter, and endless love. 
-          No cages. No stress. Just warmth, comfort, and the gentle care your cat deserves.
+          Every pet gets their own private space, fresh meals, clean litter, and endless love. 
+          No cages. No stress. Just warmth, comfort, and the gentle care your pet deserves.
         </p>
       </motion.div>
     </div>

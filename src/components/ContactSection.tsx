@@ -1,8 +1,13 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Phone, MapPin } from "lucide-react";
+import { MessageCircle, Phone, MapPin, Instagram } from "lucide-react";
 
-const WHATSAPP_URL = "https://wa.me/917989607521?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20inquire%20about%20cat%20boarding.";
-const PHONE_URL = "tel:+917989607521";
+const WHATSAPP_URL =
+  "https://wa.me/919700305050?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20inquire%20about%20cat%20boarding.";
+
+const PHONE_URL = "tel:+919700305050";
+
+const INSTAGRAM_URL =
+  "https://www.instagram.com/percy_boarding?igsh=OHA4dGpoZG96MGd2";
 
 const ContactSection = () => (
   <section id="contact" className="py-20 bg-card">
@@ -13,12 +18,21 @@ const ContactSection = () => (
         viewport={{ once: true }}
         className="max-w-2xl mx-auto text-center"
       >
-        <h2 className="font-heading text-3xl sm:text-4xl text-foreground mb-4">Get In Touch</h2>
-        <p className="text-muted-foreground text-lg mb-10">
+        <h2 className="font-heading text-3xl sm:text-4xl text-foreground mb-4">
+          Get In Touch
+        </h2>
+
+        <p className="text-muted-foreground text-lg mb-2">
           Ready to book? Reach out to us — we're happy to help!
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        {/* BRANCH LINE */}
+        <p className="text-sm text-muted-foreground mb-10">
+          Branches: Across Hyderabad
+        </p>
+
+        {/* CONTACT BUTTONS */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -28,21 +42,43 @@ const ContactSection = () => (
             <MessageCircle size={20} />
             WhatsApp Us Now
           </a>
+
           <a
             href={PHONE_URL}
             className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-border px-8 py-4 text-base font-bold text-foreground hover:bg-muted transition-colors"
           >
             <Phone size={20} />
-            +91 79896 07521
+            +91 9700305050
+          </a>
+
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-pink-500 px-8 py-4 text-base font-bold text-white hover:bg-pink-600 transition-colors shadow-lg"
+          >
+            <Instagram size={20} />
+            Instagram
           </a>
         </div>
 
-        <div className="flex items-start justify-center gap-3 text-muted-foreground">
-          <MapPin size={20} className="flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-left">
-            Vivekananda Colony, Santosh Nagar, Gudimalkapur,<br />
-            Hyderabad, Telangana — 500006
-          </p>
+        {/* LOCATIONS */}
+        <div className="flex flex-col gap-4 items-center text-muted-foreground">
+          <div className="flex items-start gap-3 text-sm text-left max-w-md">
+            <MapPin size={20} className="flex-shrink-0 mt-0.5" />
+            <p>
+              The NEST Pet Boarding, Alekhya Heights, MIGH Colony, Mehdipatnam,
+              Hyderabad, Telangana.
+            </p>
+          </div>
+
+          <div className="flex items-start gap-3 text-sm text-left max-w-md">
+            <MapPin size={20} className="flex-shrink-0 mt-0.5" />
+            <p>
+              Percy Boarding, Golden Heights, LIC Colony, Mehdipatnam,
+              Hyderabad, Telangana, 500028.
+            </p>
+          </div>
         </div>
       </motion.div>
     </div>

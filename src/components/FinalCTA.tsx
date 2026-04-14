@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { MessageCircle, Phone } from "lucide-react";
 
-const WHATSAPP_URL = "https://wa.me/917989607521?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20book%20cat%20boarding.";
-const PHONE_URL = "tel:+917989607521";
+const WHATSAPP_URL = "https://wa.me/919700305050?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20book%20cat%20boarding.";
+const PHONE_URL = "tel:+919700305050";
 
 const FinalCTA = () => (
   <section className="py-20 bg-primary">
@@ -14,10 +14,10 @@ const FinalCTA = () => (
         className="max-w-2xl mx-auto text-center"
       >
         <h2 className="font-heading text-3xl sm:text-4xl text-primary-foreground mb-4">
-          Book a Safe Stay for Your Cat Today
+          Book a Safe Stay for Your pet Today
         </h2>
         <p className="text-primary-foreground/80 text-lg mb-8">
-          Don't wait — give your cat the loving, home-style care they deserve while you're away.
+          Don't wait — give your pet the loving, home-style care they deserve while you're away.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a

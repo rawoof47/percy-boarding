@@ -1,13 +1,80 @@
 import { motion } from "framer-motion";
-import { Moon, Home, DoorOpen, Camera, UtensilsCrossed, Truck } from "lucide-react";
+import {
+  Moon,
+  Home,
+  DoorOpen,
+  Camera,
+  UtensilsCrossed,
+  Truck,
+  Heart,
+  CalendarDays,
+  Users,
+  Stethoscope,
+  Sparkles,
+  PawPrint,
+} from "lucide-react";
 
 const services = [
-  { icon: Moon, title: "Overnight Boarding", desc: "Comfortable stays from 1 day up to 1 month" },
-  { icon: Home, title: "Cage-Free Living", desc: "No cages — just a cozy, stress-free home environment" },
-  { icon: DoorOpen, title: "Private Rooms", desc: "Each cat gets their own separate, clean room" },
-  { icon: Camera, title: "CCTV Monitoring", desc: "24/7 surveillance for complete peace of mind" },
-  { icon: UtensilsCrossed, title: "Feeding & Daily Care", desc: "Fresh meals, clean litter, and regular grooming" },
-  { icon: Truck, title: "Pick-up & Drop-off", desc: "Convenient transport service for your cat" },
+  {
+    icon: Moon,
+    title: "Overnight Boarding",
+    desc: "Comfortable stays from 1 day up to 1 month",
+  },
+  {
+    icon: CalendarDays,
+    title: "Short & Long-Term Pet Boarding",
+    desc: "Flexible booking options for all durations",
+  },
+  {
+    icon: Users,
+    title: "Pet Sitting Services",
+    desc: "At-home care when your pet needs familiar surroundings",
+  },
+  {
+    icon: Home,
+    title: "Daycare Services for Pets",
+    desc: "Safe and engaging daytime care for your pets",
+  },
+  {
+    icon: Sparkles,
+    title: "Professional Grooming Services",
+    desc: "Complete grooming to keep your pet clean and healthy",
+  },
+  {
+    icon: Stethoscope,
+    title: "Vet Consultation Support",
+    desc: "On-call and scheduled veterinary assistance",
+  },
+  {
+    icon: PawPrint,
+    title: "Litter Training Assistance",
+    desc: "Help your pet build proper litter habits",
+  },
+  {
+    icon: PawPrint,
+    title: "Potty Training Guidance",
+    desc: "Training support for better hygiene habits",
+  },
+  {
+    icon: Truck,
+    title: "Pickup & Drop Service",
+    desc: "Convenient transport service for your pet",
+  },
+  {
+    icon: Heart,
+    title: "Personalized Pet Care",
+    desc: "Care based on each pet’s behavior and needs",
+  },
+  {
+    icon: Camera,
+    title: "Daily Updates",
+    desc: "Photos and videos sent to pet parents regularly",
+  },
+  {
+    icon: Home,
+    title: "Stress-Free Home Environment",
+    desc: "Cage-free, calm and comfortable living space",
+  },
 ];
 
 const ServicesSection = () => (
@@ -19,9 +86,11 @@ const ServicesSection = () => (
         viewport={{ once: true }}
         className="text-center mb-14"
       >
-        <h2 className="font-heading text-3xl sm:text-4xl text-foreground mb-4">Our Services</h2>
+        <h2 className="font-heading text-3xl sm:text-4xl text-foreground mb-4">
+          Our Services
+        </h2>
         <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-          Everything your cat needs for a happy, safe stay
+          Complete care solutions for your pets — safe, loving, and professional.
         </p>
       </motion.div>
 
@@ -38,8 +107,12 @@ const ServicesSection = () => (
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-soft-peach mb-5">
               <s.icon className="text-primary" size={22} />
             </div>
-            <h3 className="font-heading text-xl text-foreground mb-2">{s.title}</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">{s.desc}</p>
+            <h3 className="font-heading text-xl text-foreground mb-2">
+              {s.title}
+            </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {s.desc}
+            </p>
           </motion.div>
         ))}
       </div>

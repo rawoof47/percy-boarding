@@ -2,8 +2,12 @@ import { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const WHATSAPP_URL = "https://wa.me/917989607521?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20inquire%20about%20cat%20boarding.";
-const PHONE_URL = "tel:+917989607521";
+import logo from "../assets/e77ccde1-d8e8-4832-ab7d-c6d19fb36a6a.png";
+
+const WHATSAPP_URL =
+  "https://wa.me/919700305050?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20inquire%20about%20cat%20boarding.";
+
+const PHONE_URL = "tel:+919700305050";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -19,10 +23,22 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container mx-auto flex items-center justify-between py-4 px-4">
-        <a href="#" className="font-heading text-2xl text-foreground">
-          🐾 Percy Boarding
+
+        {/* LOGO + BRAND */}
+        <a
+          href="#"
+          className="flex items-center gap-1 font-heading text-2xl text-foreground"
+        >
+          <img
+            src={logo}
+            alt="Percy Boarding Logo"
+            className="h-20 w-15 object-contain rounded-full"
+          />
+
+          Percy Boarding 🐾
         </a>
 
+        {/* DESKTOP MENU */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
@@ -33,6 +49,7 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
+
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -43,6 +60,7 @@ const Navbar = () => {
           </a>
         </div>
 
+        {/* MOBILE MENU BUTTON */}
         <button
           onClick={() => setOpen(!open)}
           className="md:hidden text-foreground"
@@ -52,6 +70,7 @@ const Navbar = () => {
         </button>
       </div>
 
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -71,6 +90,7 @@ const Navbar = () => {
                   {link.label}
                 </a>
               ))}
+
               <div className="flex gap-3 pt-2">
                 <a
                   href={WHATSAPP_URL}
@@ -80,6 +100,7 @@ const Navbar = () => {
                 >
                   WhatsApp Us
                 </a>
+
                 <a
                   href={PHONE_URL}
                   className="flex items-center justify-center rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-foreground"

@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { MessageCircle, Phone } from "lucide-react";
 import heroCat from "@/assets/hero-cat.jpg";
 
-const WHATSAPP_URL = "https://wa.me/917989607521?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20inquire%20about%20cat%20boarding.";
-const PHONE_URL = "tel:+917989607521";
+const WHATSAPP_URL = "https://wa.me/919700305050?text=Hi%20Percy%20Boarding!%20I%20would%20like%20to%20inquire%20about%20cat%20boarding.";
+const PHONE_URL = "tel:+919700305050";
 
 const HeroSection = () => (
   <section className="relative min-h-screen flex items-center pt-20">
@@ -26,13 +26,13 @@ const HeroSection = () => (
         className="max-w-2xl"
       >
         <span className="inline-block rounded-full bg-accent/20 px-4 py-1.5 text-sm font-medium text-warm-cream mb-6 backdrop-blur-sm border border-accent/30">
-          🐱 Hyderabad's Trusted Cat Boarding
+          Hyderabad's Trusted Pet Boarding
         </span>
         <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-warm-cream leading-tight mb-6">
-          Safe & Loving Home for Your Cat While You're Away
+          Safe & Loving Home for Your Pet While You're Away
         </h1>
         <p className="text-lg text-warm-cream/80 mb-8 max-w-lg font-body">
-          A calm, cage-free, home-style retreat where your cat gets individual attention, 
+          A calm, cage-free, home-style retreat where your Pet gets individual attention, 
           separate rooms, and 24/7 CCTV monitoring. Your peace of mind, guaranteed.
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
