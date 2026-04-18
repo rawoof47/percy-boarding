@@ -9,6 +9,13 @@ const PHONE_URL = "tel:+919700305050";
 const INSTAGRAM_URL =
   "https://www.instagram.com/percy_boarding?igsh=OHA4dGpoZG96MGd2";
 
+// ✅ GOOGLE MAP LINKS
+const LOCATION_1 =
+  "https://www.google.com/maps/search/?api=1&query=The+NEST+Pet+Boarding+Alekhya+Heights+MIGH+Colony+Mehdipatnam+Hyderabad";
+
+const LOCATION_2 =
+  "https://www.google.com/maps/search/?api=1&query=Percy+Boarding+Golden+Heights+LIC+Colony+Mehdipatnam+Hyderabad+500028";
+
 const ContactSection = () => (
   <section id="contact" className="py-20 bg-card">
     <div className="container mx-auto px-4">
@@ -26,7 +33,6 @@ const ContactSection = () => (
           Ready to book? Reach out to us — we're happy to help!
         </p>
 
-        {/* BRANCH LINE */}
         <p className="text-sm text-muted-foreground mb-10">
           Branches: Across Hyderabad
         </p>
@@ -64,21 +70,34 @@ const ContactSection = () => (
 
         {/* LOCATIONS */}
         <div className="flex flex-col gap-4 items-center text-muted-foreground">
-          <div className="flex items-start gap-3 text-sm text-left max-w-md">
+          
+          {/* LOCATION 1 */}
+          <a
+            href={LOCATION_1}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-3 text-sm text-left max-w-md hover:text-primary transition-colors cursor-pointer"
+          >
             <MapPin size={20} className="flex-shrink-0 mt-0.5" />
             <p>
-              The NEST Pet Boarding, Alekhya Heights, MIGH Colony, Mehdipatnam,
-              Hyderabad, Telangana.
+              The NEST Pet Boarding, Alekhya Heights, MIGH Colony,
+              Mehdipatnam, Hyderabad, Telangana.
             </p>
-          </div>
+          </a>
 
-          <div className="flex items-start gap-3 text-sm text-left max-w-md">
+          {/* LOCATION 2 */}
+          <a
+            href={LOCATION_2}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-3 text-sm text-left max-w-md hover:text-primary transition-colors cursor-pointer"
+          >
             <MapPin size={20} className="flex-shrink-0 mt-0.5" />
             <p>
-              Percy Boarding, Golden Heights, LIC Colony, Mehdipatnam,
-              Hyderabad, Telangana, 500028.
+              Percy Boarding, Golden Heights, LIC Colony,
+              Mehdipatnam, Hyderabad, Telangana, 500028.
             </p>
-          </div>
+          </a>
         </div>
       </motion.div>
     </div>
