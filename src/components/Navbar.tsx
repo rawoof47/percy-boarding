@@ -20,7 +20,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#about");
 
-  // Shrink/elevate on scroll
+  // Elevate-only on scroll (height stays constant)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -28,7 +28,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll-spy: highlight the link for the section currently in view
+  // Scroll-spy
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.slice(1));
     const sections = ids
@@ -39,14 +39,12 @@ const Navbar = () => {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        // Pick the entry with highest intersection ratio that's intersecting
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target?.id) setActive(`#${visible.target.id}`);
       },
       {
-        // Trigger when section is roughly in the middle of the viewport
         rootMargin: "-40% 0px -55% 0px",
         threshold: [0, 0.25, 0.5, 0.75, 1],
       }
@@ -61,30 +59,29 @@ const Navbar = () => {
       initial={{ y: -30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${
         scrolled
           ? "bg-background/95 backdrop-blur-md shadow-[0_4px_20px_-8px_hsl(var(--primary)/0.2)] border-b border-border/60"
           : "bg-background/90 backdrop-blur-sm border-b border-border/40"
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "h-16" : "h-20"
-          }`}
-        >
-          {/* Logo — no circle/ring */}
-          <a href="#" className="flex items-center gap-3 group">
+        {/* Fixed height — no shrink on scroll */}
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <a
+            href="#"
+            className="flex items-center gap-3 group shrink-0"
+            aria-label="Percy Boarding — Home"
+          >
             <img
               src={logo}
               alt="Percy Boarding"
-              className={`transition-all duration-300 ${
-                scrolled ? "h-10 w-10" : "h-12 w-12"
-              } object-contain`}
+              className="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-serif text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+            <span className="font-serif text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-none flex items-center">
               Percy Boarding
-              <span className="ml-2 text-accent">🐾</span>
+              <span className="ml-2 text-accent" aria-hidden>🐾</span>
             </span>
           </a>
 
@@ -93,11 +90,11 @@ const Navbar = () => {
             {navLinks.map((link) => {
               const isActive = active === link.href;
               return (
-                <li key={link.name}>
+                <li key={link.name} className="flex items-center">
                   <a
                     href={link.href}
                     onClick={() => setActive(link.href)}
-                    className={`relative py-2 text-sm font-medium transition-colors ${
+                    className={`group relative inline-flex items-center py-2 text-sm font-medium transition-colors ${
                       isActive
                         ? "text-primary"
                         : "text-foreground/80 hover:text-primary"
@@ -105,15 +102,9 @@ const Navbar = () => {
                   >
                     {link.name}
                     <span
-                      className={`absolute left-0 -bottom-0.5 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-300 ${
-                        isActive ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                    />
-                    {/* hover underline */}
-                    <span
                       aria-hidden
-                      className={`absolute left-0 -bottom-0.5 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-300 ${
-                        isActive ? "w-0" : "w-0 hover:w-full"
+                      className={`pointer-events-none absolute left-0 -bottom-0.5 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-300 ${
+                        isActive ? "w-full" : "w-0 group-hover:w-full"
                       }`}
                     />
                   </a>
@@ -123,10 +114,10 @@ const Navbar = () => {
           </ul>
 
           {/* CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a
               href={`tel:${PHONE}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-secondary/70 border border-border text-foreground hover:bg-secondary transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-4 h-10 rounded-full text-sm font-medium bg-secondary/70 border border-border text-foreground hover:bg-secondary transition-all hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4" />
               Call
@@ -135,7 +126,7 @@ const Navbar = () => {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-[0_6px_20px_-6px_hsl(var(--primary)/0.6)] hover:shadow-[0_8px_24px_-6px_hsl(var(--primary)/0.7)] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-2 px-5 h-10 rounded-full text-sm font-semibold bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-[0_6px_20px_-6px_hsl(var(--primary)/0.6)] hover:shadow-[0_8px_24px_-6px_hsl(var(--primary)/0.7)] hover:-translate-y-0.5 transition-all"
             >
               <MessageCircle className="w-4 h-4" />
               WhatsApp Us
@@ -145,8 +136,9 @@ const Navbar = () => {
           {/* Mobile toggle */}
           <button
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-md text-foreground hover:bg-secondary transition-colors"
+            className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-md text-foreground hover:bg-secondary transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -178,7 +170,7 @@ const Navbar = () => {
                           setActive(link.href);
                           setOpen(false);
                         }}
-                        className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                        className={`block px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
                           isActive
                             ? "bg-secondary text-primary"
                             : "text-foreground/80 hover:bg-secondary hover:text-primary"
@@ -192,7 +184,7 @@ const Navbar = () => {
                 <li className="flex gap-2 pt-3 px-3">
                   <a
                     href={`tel:${PHONE}`}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-secondary/70 border border-border text-foreground"
+                    className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-sm font-medium bg-secondary/70 border border-border text-foreground"
                   >
                     <Phone className="w-4 h-4" /> Call
                   </a>
@@ -200,7 +192,7 @@ const Navbar = () => {
                     href={WHATSAPP}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-primary to-accent text-primary-foreground"
+                    className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-sm font-semibold bg-gradient-to-r from-primary to-accent text-primary-foreground"
                   >
                     <MessageCircle className="w-4 h-4" /> WhatsApp
                   </a>
