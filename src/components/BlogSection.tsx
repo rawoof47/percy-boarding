@@ -6,8 +6,18 @@ import { ArrowRight } from "lucide-react";
 import blog1image from "@/assets/blog1image.png";
 import blog2image from "@/assets/blog2image.png";
 import blog3image from "@/assets/blog3image.png";
+import blog4image from "@/assets/blog4image.jpeg";
 
 const blogs = [
+  {
+    slug: "blog4",
+    title: "Cat Care 101: The Complete Guide to Cat Care and Cat Boarding",
+    category: "Cat Care",
+    date: "November 27, 2026",
+    excerpt:
+      "Food, litter, grooming, vet visits and how to choose the right cat boarding in Hyderabad, all in one simple guide.",
+    image: blog4image,
+  },
   {
     slug: "blog1",
     title: "Preparing Your Pet for Overnight Boarding",
